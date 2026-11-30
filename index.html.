@@ -6,49 +6,209 @@
 <title>OTT TV Keluarga Ali</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{padding:25px 18px;background:linear-gradient(120deg,#101d38,#075b78)}
-h1{margin:0;color:#36d9ff}
-header p{color:#c5d9e8}
-main{padding:20px}
-h2{font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#17243a;border:1px solid #293d58;border-radius:13px;padding:20px 12px;text-align:center}
-.card h3{margin:5px 0 10px}
-.card a{display:block;background:#087fae;color:white;padding:11px;border-radius:8px;text-decoration:none;font-weight:bold}
-footer{text-align:center;padding:25px;color:#8294aa;font-size:12px}
+body{
+ margin:0;background:#080d18;color:#fff;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px 5%;
+ background:linear-gradient(120deg,#101d38,#075b78);
+ border-bottom:1px solid #24435e
+}
+.brand{font-size:27px;font-weight:bold;color:#35d9ff}
+.sub{color:#b9d5e5;margin-top:7px}
+nav{
+ display:flex;gap:10px;flex-wrap:wrap;
+ padding:15px 5%;background:#101a2c;
+ position:sticky;top:0;z-index:5
+}
+nav button{
+ border:1px solid #29425f;background:#19283e;
+ color:white;padding:10px 17px;border-radius:22px;
+ cursor:pointer
+}
+nav button.active,nav button:hover{
+ background:#087fae;border-color:#087fae
+}
+main{padding:22px 5%;max-width:1400px;margin:auto}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+h2{font-size:22px}
+#clock{color:#42d9ff;font-weight:bold}
+input{
+ width:100%;max-width:440px;padding:14px;
+ border-radius:10px;border:1px solid #29425f;
+ background:#142239;color:white;font-size:15px;
+ margin:10px 0 22px
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px
+}
+.card{
+ background:linear-gradient(145deg,#192a43,#101a2d);
+ border:1px solid #2c4665;border-radius:16px;
+ padding:20px;text-align:center;
+ transition:.2s
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:#35d9ff
+}
+.logo{
+ width:65px;height:65px;border-radius:16px;
+ margin:auto auto 13px;
+ display:flex;align-items:center;justify-content:center;
+ background:#263c58;font-size:32px
+}
+.card h3{margin:8px 0}
+.card p{color:#b4c6d8;font-size:14px;min-height:35px}
+.tag{
+ display:inline-block;color:#51dfff;
+ font-size:11px;background:#10334a;
+ padding:5px 10px;border-radius:20px
+}
+.card a{
+ display:block;margin-top:15px;
+ padding:12px;background:#087fae;
+ border-radius:9px;color:white;
+ text-decoration:none;font-weight:bold
+}
+.card a:hover{background:#05a5d5}
+.empty{color:#9cb0c4;padding:25px}
+footer{
+ text-align:center;padding:30px;
+ color:#8499b2;font-size:12px;
+ border-top:1px solid #24344a;margin-top:35px
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>📺 OTT TV KELUARGA</h1>
-<p>Hiburan dan siaran Malaysia di hujung jari</p>
+ <div class="brand">📺 OTT TV KELUARGA ALI</div>
+ <div class="sub">Hiburan Malaysia di hujung jari</div>
 </header>
+
+<nav>
+ <button class="active" data-filter="Semua">🏠 Semua</button>
+ <button data-filter="Live TV">📡 Live TV</button>
+ <button data-filter="Berita">📰 Berita</button>
+ <button data-filter="Hiburan">🎬 Hiburan</button>
+ <button data-filter="Sukan">⚽ Sukan</button>
+</nav>
+
 <main>
-<h2>🇲🇾 Saluran TV Malaysia</h2>
-<div class="grid">
-<div class="card">
-<h3>📡 RTMKlik</h3>
-<p>TV1, TV2, TV Okey dan Berita RTM</p>
-<a href="https://rtmklik.rtm.gov.my/" target="_blank">TONTON SEKARANG</a>
-</div>
-<div class="card">
-<h3>📺 MYTV Mana-Mana</h3>
-<p>Saluran TV tempatan</p>
-<a href="https://www.mana2.my/" target="_blank">TONTON SEKARANG</a>
-</div>
-<div class="card">
-<h3>🎬 Tonton</h3>
-<p>Drama dan saluran Media Prima</p>
-<a href="https://www.tonton.com.my/" target="_blank">TONTON SEKARANG</a>
-</div>
-<div class="card">
-<h3>📰 Bernama TV</h3>
-<p>Berita dan perkembangan semasa</p>
-<a href="https://www.youtube.com/@bernamatv" target="_blank">TONTON SEKARANG</a>
-</div>
-</div>
+ <div class="top">
+  <h2 id="heading">Saluran Pilihan Malaysia</h2>
+  <div id="clock">--:--:--</div>
+ </div>
+
+ <input id="search" type="search"
+ placeholder="🔍 Cari saluran TV...">
+
+ <div class="grid" id="channels">
+
+ <div class="card" data-category="Live TV"
+ data-name="RTMKlik">
+  <div class="logo">📡</div>
+  <span class="tag">LIVE TV</span>
+  <h3>RTMKlik</h3>
+  <p>TV1, TV2, TV Okey dan saluran RTM</p>
+  <a href="https://rtmklik.rtm.gov.my/"
+  target="_blank" rel="noopener">TONTON SEKARANG ↗</a>
+ </div>
+
+ <div class="card" data-category="Live TV"
+ data-name="MYTV Mana-Mana">
+  <div class="logo">📺</div>
+  <span class="tag">LIVE TV</span>
+  <h3>MYTV Mana-Mana</h3>
+  <p>Platform TV digital Malaysia</p>
+  <a href="https://www.mana2.my/"
+  target="_blank" rel="noopener">TONTON SEKARANG ↗</a>
+ </div>
+
+ <div class="card" data-category="Hiburan"
+ data-name="Tonton">
+  <div class="logo">🎬</div>
+  <span class="tag">HIBURAN</span>
+  <h3>Tonton</h3>
+  <p>Drama, rancangan dan kandungan Media Prima</p>
+  <a href="https://www.tonton.com.my/"
+  target="_blank" rel="noopener">TONTON SEKARANG ↗</a>
+ </div>
+
+ <div class="card" data-category="Berita"
+ data-name="Bernama TV">
+  <div class="logo">📰</div>
+  <span class="tag">BERITA</span>
+  <h3>Bernama TV</h3>
+  <p>Berita dan perkembangan semasa Malaysia</p>
+  <a href="https://www.youtube.com/@bernamatv"
+  target="_blank" rel="noopener">TONTON SEKARANG ↗</a>
+ </div>
+
+ </div>
+ <div class="empty" id="empty" hidden>
+ Tiada saluran ditemui.
+ </div>
 </main>
-<footer>OTT TV Keluarga Ali © 2026<br>Saluran rasmi dan sumber tontonan sah</footer>
+
+<footer>
+ OTT TV Keluarga Ali © 2026<br>
+ Platform direktori penyiaran rasmi<br>
+ Hak siaran kekal milik pemilik kandungan
+</footer>
+
+<script>
+const buttons=document.querySelectorAll('nav button');
+const cards=document.querySelectorAll('.card');
+const search=document.getElementById('search');
+const empty=document.getElementById('empty');
+const heading=document.getElementById('heading');
+let category='Semua';
+
+function update(){
+ let q=search.value.toLowerCase();
+ let count=0;
+ cards.forEach(card=>{
+  let matchCategory=category==='Semua' ||
+    card.dataset.category===category;
+  let matchSearch=card.dataset.name.toLowerCase().includes(q);
+  card.hidden=!(matchCategory && matchSearch);
+  if(!card.hidden)count++;
+ });
+ empty.hidden=count!==0;
+ heading.textContent=category==='Semua'?
+ 'Saluran Pilihan Malaysia':category;
+}
+
+buttons.forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  category=btn.dataset.filter;
+  update();
+ });
+});
+
+search.addEventListener('input',update);
+
+function clock(){
+ document.getElementById('clock').textContent=
+ new Intl.DateTimeFormat('ms-MY',{
+  timeZone:'Asia/Kuala_Lumpur',
+  hour:'2-digit',minute:'2-digit',second:'2-digit',
+  hour12:false
+ }).format(new Date());
+}
+clock();
+setInterval(clock,1000);
+</script>
+
 </body>
 </html>
