@@ -3,86 +3,224 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OTT TV Keluarga Ali</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080d18;color:#fff;
- font-family:Arial,sans-serif;
+  margin:0;
+  background:#08090d;
+  color:#fff;
+  font-family:Arial,sans-serif;
 }
 header{
- padding:25px 5%;
- background:linear-gradient(120deg,#101d38,#075b78);
+  min-height:100px;
+  padding:22px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#090a0e;
+  border-bottom:1px solid #9c793d;
 }
-.brand{font-size:26px;font-weight:bold;color:#36d9ff}
-header p{color:#c5d9e5;margin-bottom:0}
+.brand{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#e9c477;
+}
+.brand span{color:#fff}
+.clock{color:#d9c18d;font-size:14px}
+
+.hero{
+  min-height:440px;
+  padding:65px 7%;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85")
+    center/cover no-repeat;
+  border-bottom:1px solid #8b6a37;
+}
+.hero-content{max-width:650px}
+.hero-label{
+  color:#e8c477;
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,68px);
+  margin:18px 0;
+  line-height:1.05;
+}
+.hero p{
+  color:#ddd;
+  font-size:17px;
+  line-height:1.7;
+}
+.hero-button{
+  display:inline-block;
+  margin-top:18px;
+  padding:14px 25px;
+  background:linear-gradient(90deg,#9c702e,#e8c477);
+  color:#111;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+}
 nav{
- display:flex;gap:9px;flex-wrap:wrap;
- padding:14px 5%;background:#111c30;
- position:sticky;top:0;z-index:10;
- border-bottom:1px solid #263d58;
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:15px 5%;
+  background:rgba(10,10,13,.97);
+  border-bottom:1px solid #302719;
 }
 nav button{
- background:#1a2940;color:white;
- border:1px solid #344b68;
- padding:10px 15px;border-radius:22px;
- cursor:pointer;font-weight:bold;
+  flex-shrink:0;
+  padding:10px 17px;
+  border:1px solid #554329;
+  border-radius:25px;
+  background:#171719;
+  color:#ddd;
+  cursor:pointer;
 }
-nav button.active,nav button:hover{
- background:#0788b9;border-color:#0788b9;
+nav button.active,
+nav button:hover{
+  background:#bd9149;
+  color:#111;
+  border-color:#e8c477;
 }
-main{padding:20px 5%;max-width:1450px;margin:auto}
-.top{
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:12px;
+main{
+  padding:30px 5% 60px;
+  background:
+    linear-gradient(rgba(5,5,8,.94),rgba(5,5,8,.98)),
+    url("https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1600&q=80")
+    center/cover fixed;
 }
-#clock{color:#42d9ff;font-weight:bold}
-input{
- width:100%;padding:14px;margin:12px 0 20px;
- border-radius:10px;border:1px solid #304966;
- background:#142239;color:white;font-size:15px;
+.tools{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
 }
-h2{font-size:21px}
+.tools h2{
+  color:#e8c477;
+  margin:0;
+}
+#search{
+  width:min(100%,300px);
+  padding:13px 16px;
+  background:#171719;
+  border:1px solid #65502e;
+  color:white;
+  border-radius:8px;
+  outline:none;
+}
+.section-title{
+  color:#e8c477;
+  font-size:23px;
+  margin:35px 0 18px;
+}
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:20px;
 }
 .card{
- background:linear-gradient(145deg,#1b2d48,#111b2d);
- border:1px solid #304765;border-radius:15px;
- padding:19px;text-align:center;
- transition:.2s;
+  overflow:hidden;
+  background:linear-gradient(145deg,#242328,#101014);
+  border:1px solid #51432d;
+  border-radius:12px;
+  transition:.25s;
 }
-.card:hover{transform:translateY(-4px);border-color:#39d7ff}
-.logo{
- width:68px;height:68px;margin:0 auto 12px;
- border-radius:17px;background:#263e5c;
- display:flex;align-items:center;justify-content:center;
- font-size:32px;font-weight:bold;color:#fff;
+.card:hover{
+  transform:translateY(-6px);
+  border-color:#e8c477;
+  box-shadow:0 12px 30px #0009;
+}
+.poster{
+  height:135px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#272727,#090909);
+  border-bottom:1px solid #4b3b24;
+  padding:15px;
+}
+.poster img{
+  max-width:75%;
+  max-height:75px;
+  object-fit:contain;
+}
+.word-logo{
+  font-size:27px;
+  font-weight:900;
+  text-align:center;
+  letter-spacing:1px;
+  color:#e8c477;
+}
+.card-body{padding:16px}
+.card h3{margin:0 0 9px;font-size:18px}
+.card p{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.5;
+  min-height:38px;
 }
 .tag{
- display:inline-block;padding:5px 10px;
- background:#103a50;color:#5bdcff;
- border-radius:20px;font-size:11px;
+  display:inline-block;
+  background:#3a2d1c;
+  color:#e8c477;
+  padding:5px 9px;
+  border-radius:4px;
+  font-size:11px;
+  margin-bottom:12px;
 }
-.card h3{margin:12px 0 7px}
-.card p{color:#b6c8db;font-size:13px;min-height:34px}
 .card a{
- display:block;background:#087fae;color:white;
- text-decoration:none;padding:12px;
- border-radius:8px;font-weight:bold;margin-top:14px;
+  display:block;
+  text-align:center;
+  padding:11px;
+  background:linear-gradient(90deg,#936a2e,#d8b66d);
+  color:#111;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
 }
-.card a:hover{background:#05a7d5}
-.card[hidden]{display:none}
-.empty{padding:25px;color:#a6bbd0}
+.empty{
+  display:none;
+  text-align:center;
+  color:#aaa;
+  padding:35px;
+}
 footer{
- text-align:center;padding:28px;
- color:#8499b2;border-top:1px solid #26384f;
- margin-top:30px;font-size:12px;
+  padding:28px 15px;
+  text-align:center;
+  color:#888;
+  background:#08090d;
+  border-top:1px solid #59462a;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:18px 5%}
+  .brand{font-size:21px}
+  .hero{min-height:350px;padding:40px 6%}
+  .hero h1{font-size:39px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .poster{height:105px}
+  .card-body{padding:11px}
+  .card h3{font-size:15px}
+  .card p{font-size:12px}
+  .tools{align-items:flex-start}
+  #search{width:100%}
 }
 </style>
 </head>
@@ -90,287 +228,293 @@ footer{
 <body>
 
 <header>
- <div class="brand">📺 OTT TV KELUARGA ALI</div>
- <p>Semua hiburan dalam satu tempat</p>
+  <div class="brand">ALI <span>OTT TV</span></div>
+  <div class="clock" id="clock">--:--:--</div>
 </header>
 
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">PREMIUM ENTERTAINMENT</div>
+    <h1>Hiburan Tanpa Sempadan</h1>
+    <p>Selamat datang ke OTT TV Keluarga Ali. Nikmati pilihan siaran TV, berita dunia, filem, drama dan sukan dalam satu tempat.</p>
+    <a href="#channels" class="hero-button">TEROKA HIBURAN</a>
+  </div>
+</section>
+
 <nav>
- <button class="active" data-filter="Semua">🏠 HOME</button>
- <button data-filter="Malaysia">🇲🇾 MALAYSIA</button>
- <button data-filter="International">🌍 INTERNATIONAL</button>
- <button data-filter="Movie">🎬 MOVIE</button>
- <button data-filter="Sports">⚽ SPORTS</button>
- <button data-filter="Astro">⭐ ASTRO</button>
+  <button class="active" data-filter="all">Semua</button>
+  <button data-filter="malaysia">Malaysia</button>
+  <button data-filter="international">Antarabangsa</button>
+  <button data-filter="movie">Filem & Drama</button>
+  <button data-filter="sports">Sukan</button>
+  <button data-filter="astro">Astro</button>
 </nav>
 
-<main>
- <div class="top">
-  <h2 id="heading">Saluran dan Platform Pilihan</h2>
-  <div id="clock">--:--:--</div>
- </div>
+<main id="channels">
+  <div class="tools">
+    <h2>Saluran Pilihan</h2>
+    <input id="search" type="search" placeholder="Cari saluran atau platform...">
+  </div>
 
- <input id="search" type="search"
- placeholder="🔍 Cari TV, filem, sukan atau platform...">
+  <div class="grid" id="channelGrid">
 
- <div class="grid" id="channels">
+    <!-- MALAYSIA -->
+    <article class="card" data-category="malaysia">
+      <div class="poster"><div class="word-logo">RTM</div></div>
+      <div class="card-body">
+        <span class="tag">MALAYSIA</span>
+        <h3>RTMKlik</h3>
+        <p>Siaran televisyen dan radio rasmi RTM.</p>
+        <a href="https://rtmklik.rtm.gov.my/" target="_blank" rel="noopener">TONTON SEKARANG</a>
+      </div>
+    </article>
 
- <!-- MALAYSIA -->
- <div class="card" data-category="Malaysia" data-name="RTMKlik TV1 TV2 Okey">
-  <div class="logo">📡</div>
-  <span class="tag">MALAYSIA</span>
-  <h3>RTMKlik</h3>
-  <p>TV1, TV2, TV Okey dan saluran RTM</p>
-  <a href="https://rtmklik.rtm.gov.my/" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <article class="card" data-category="malaysia">
+      <div class="poster"><div class="word-logo">MYTV</div></div>
+      <div class="card-body">
+        <span class="tag">MALAYSIA</span>
+        <h3>MYTV Mana-Mana</h3>
+        <p>Platform kandungan TV digital Malaysia.</p>
+        <a href="https://mytvbroadcasting.my/" target="_blank" rel="noopener">BUKA PLATFORM</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Malaysia" data-name="MYTV Mana Mana">
-  <div class="logo">📺</div>
-  <span class="tag">MALAYSIA</span>
-  <h3>MYTV Mana-Mana</h3>
-  <p>Platform televisyen digital Malaysia</p>
-  <a href="https://www.mana2.my/" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <article class="card" data-category="malaysia">
+      <div class="poster"><div class="word-logo">TONTON</div></div>
+      <div class="card-body">
+        <span class="tag">MALAYSIA</span>
+        <h3>Tonton</h3>
+        <p>Drama, rancangan dan hiburan tempatan.</p>
+        <a href="https://www.tonton.com.my/" target="_blank" rel="noopener">TONTON SEKARANG</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Malaysia" data-name="Tonton TV3">
-  <div class="logo">🎬</div>
-  <span class="tag">MALAYSIA</span>
-  <h3>Tonton</h3>
-  <p>Drama, filem dan rancangan tempatan</p>
-  <a href="https://www.tonton.com.my/" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <article class="card" data-category="malaysia">
+      <div class="poster"><div class="word-logo">BERNAMA TV</div></div>
+      <div class="card-body">
+        <span class="tag">BERITA</span>
+        <h3>Bernama TV</h3>
+        <p>Berita dan perkembangan semasa Malaysia.</p>
+        <a href="https://www.bernama.com/" target="_blank" rel="noopener">LAYARI</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Malaysia" data-name="Bernama TV">
-  <div class="logo">📰</div>
-  <span class="tag">MALAYSIA</span>
-  <h3>Bernama TV</h3>
-  <p>Berita dan perkembangan semasa</p>
-  <a href="https://www.youtube.com/@bernamatv" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <!-- ANTARABANGSA -->
+    <article class="card" data-category="international">
+      <div class="poster"><div class="word-logo">BBC NEWS</div></div>
+      <div class="card-body">
+        <span class="tag">BERITA DUNIA</span>
+        <h3>BBC News</h3>
+        <p>Berita dan laporan antarabangsa.</p>
+        <a href="https://www.bbc.com/news" target="_blank" rel="noopener">LAYARI</a>
+      </div>
+    </article>
 
- <!-- INTERNATIONAL -->
- <div class="card" data-category="International" data-name="BBC News UK">
-  <div class="logo">🇬🇧</div>
-  <span class="tag">UNITED KINGDOM</span>
-  <h3>BBC News</h3>
-  <p>Berita antarabangsa</p>
-  <a href="https://www.bbc.com/news" target="_blank" rel="noopener">LAYARI ↗</a>
- </div>
+    <article class="card" data-category="international">
+      <div class="poster"><div class="word-logo">FRANCE 24</div></div>
+      <div class="card-body">
+        <span class="tag">BERITA DUNIA</span>
+        <h3>France 24</h3>
+        <p>Berita antarabangsa dari Perancis.</p>
+        <a href="https://www.france24.com/en/live" target="_blank" rel="noopener">TONTON SEKARANG</a>
+      </div>
+    </article>
 
- <div class="card" data-category="International" data-name="France 24">
-  <div class="logo">🇫🇷</div>
-  <span class="tag">FRANCE</span>
-  <h3>France 24</h3>
-  <p>Berita antarabangsa secara langsung melalui saluran rasmi</p>
-  <a href="https://www.youtube.com/@France24_en" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <article class="card" data-category="international">
+      <div class="poster"><div class="word-logo">ALJAZEERA</div></div>
+      <div class="card-body">
+        <span class="tag">BERITA DUNIA</span>
+        <h3>Al Jazeera</h3>
+        <p>Laporan dan berita seluruh dunia.</p>
+        <a href="https://www.aljazeera.com/live" target="_blank" rel="noopener">TONTON SEKARANG</a>
+      </div>
+    </article>
 
- <div class="card" data-category="International" data-name="Al Jazeera">
-  <div class="logo">🌍</div>
-  <span class="tag">QATAR</span>
-  <h3>Al Jazeera</h3>
-  <p>Berita dunia</p>
-  <a href="https://www.aljazeera.com/live" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <article class="card" data-category="international">
+      <div class="poster"><div class="word-logo">NHK WORLD</div></div>
+      <div class="card-body">
+        <span class="tag">ANTARABANGSA</span>
+        <h3>NHK World</h3>
+        <p>Berita dan dokumentari dari Jepun.</p>
+        <a href="https://www3.nhk.or.jp/nhkworld/" target="_blank" rel="noopener">LAYARI</a>
+      </div>
+    </article>
 
- <div class="card" data-category="International" data-name="NHK World Japan">
-  <div class="logo">🇯🇵</div>
-  <span class="tag">JAPAN</span>
-  <h3>NHK World</h3>
-  <p>Berita dan dokumentari Jepun</p>
-  <a href="https://www3.nhk.or.jp/nhkworld/" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <article class="card" data-category="international">
+      <div class="poster"><div class="word-logo">DW</div></div>
+      <div class="card-body">
+        <span class="tag">ANTARABANGSA</span>
+        <h3>DW News</h3>
+        <p>Berita dan dokumentari antarabangsa.</p>
+        <a href="https://www.dw.com/" target="_blank" rel="noopener">LAYARI</a>
+      </div>
+    </article>
 
- <div class="card" data-category="International" data-name="DW News Germany">
-  <div class="logo">🇩🇪</div>
-  <span class="tag">GERMANY</span>
-  <h3>DW News</h3>
-  <p>Berita antarabangsa</p>
-  <a href="https://www.dw.com/" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <article class="card" data-category="international">
+      <div class="poster"><div class="word-logo">CNA</div></div>
+      <div class="card-body">
+        <span class="tag">ASIA</span>
+        <h3>CNA</h3>
+        <p>Berita Asia dan perkembangan dunia.</p>
+        <a href="https://www.channelnewsasia.com/" target="_blank" rel="noopener">LAYARI</a>
+      </div>
+    </article>
 
- <div class="card" data-category="International" data-name="CNA Singapore">
-  <div class="logo">🇸🇬</div>
-  <span class="tag">SINGAPORE</span>
-  <h3>CNA</h3>
-  <p>Berita Asia dan dunia</p>
-  <a href="https://www.channelnewsasia.com/" target="_blank" rel="noopener">LAYARI ↗</a>
- </div>
+    <!-- FILEM DAN DRAMA -->
+    <article class="card" data-category="movie">
+      <div class="poster"><img src="https://cdn.simpleicons.org/netflix/E50914" alt="Netflix"></div>
+      <div class="card-body">
+        <span class="tag">FILEM & SIRI</span>
+        <h3>Netflix</h3>
+        <p>Filem, siri dan dokumentari.</p>
+        <a href="https://www.netflix.com/" target="_blank" rel="noopener">BUKA NETFLIX</a>
+      </div>
+    </article>
 
- <!-- MOVIE -->
- <div class="card" data-category="Movie" data-name="Netflix Movie">
-  <div class="logo">N</div>
-  <span class="tag">MOVIE</span>
-  <h3>Netflix</h3>
-  <p>Filem dan siri antarabangsa</p>
-  <a href="https://www.netflix.com/my/" target="_blank" rel="noopener">BUKA NETFLIX ↗</a>
- </div>
+    <article class="card" data-category="movie">
+      <div class="poster"><img src="https://cdn.simpleicons.org/primevideo/00A8E1" alt="Prime Video"></div>
+      <div class="card-body">
+        <span class="tag">FILEM & SIRI</span>
+        <h3>Prime Video</h3>
+        <p>Filem dan siri hiburan antarabangsa.</p>
+        <a href="https://www.primevideo.com/" target="_blank" rel="noopener">BUKA PLATFORM</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Movie" data-name="Prime Video">
-  <div class="logo">▶</div>
-  <span class="tag">MOVIE</span>
-  <h3>Prime Video</h3>
-  <p>Filem dan siri pilihan</p>
-  <a href="https://www.primevideo.com/" target="_blank" rel="noopener">BUKA PRIME ↗</a>
- </div>
+    <article class="card" data-category="movie">
+      <div class="poster"><img src="https://cdn.simpleicons.org/disneyplus/FFFFFF" alt="Disney Plus"></div>
+      <div class="card-body">
+        <span class="tag">FILEM & SIRI</span>
+        <h3>Disney+</h3>
+        <p>Filem dan siri daripada Disney dan rakan kandungan.</p>
+        <a href="https://www.disneyplus.com/" target="_blank" rel="noopener">BUKA DISNEY+</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Movie" data-name="Disney Plus">
-  <div class="logo">✨</div>
-  <span class="tag">MOVIE</span>
-  <h3>Disney+</h3>
-  <p>Filem, animasi dan siri</p>
-  <a href="https://www.disneyplus.com/" target="_blank" rel="noopener">BUKA DISNEY+ ↗</a>
- </div>
+    <article class="card" data-category="movie">
+      <div class="poster"><div class="word-logo">TONTON MOVIES</div></div>
+      <div class="card-body">
+        <span class="tag">FILEM</span>
+        <h3>Tonton Movies</h3>
+        <p>Pilihan hiburan filem di platform Tonton.</p>
+        <a href="https://www.tonton.com.my/" target="_blank" rel="noopener">BUKA TONTON</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Movie" data-name="Tonton Movies">
-  <div class="logo">🍿</div>
-  <span class="tag">MOVIE</span>
-  <h3>Tonton Movies</h3>
-  <p>Filem dan hiburan tempatan</p>
-  <a href="https://www.tonton.com.my/" target="_blank" rel="noopener">TONTON ↗</a>
- </div>
+    <!-- SUKAN -->
+    <article class="card" data-category="sports">
+      <div class="poster"><div class="word-logo">sooka</div></div>
+      <div class="card-body">
+        <span class="tag">SUKAN</span>
+        <h3>Sooka</h3>
+        <p>Hiburan dan pilihan kandungan sukan.</p>
+        <a href="https://sooka.my/" target="_blank" rel="noopener">BUKA SOOKA</a>
+      </div>
+    </article>
 
- <!-- SPORTS -->
- <div class="card" data-category="Sports" data-name="Sooka Sports">
-  <div class="logo">⚽</div>
-  <span class="tag">SPORTS</span>
-  <h3>Sooka</h3>
-  <p>Sukan dan hiburan mengikut pakej</p>
-  <a href="https://sooka.my/" target="_blank" rel="noopener">BUKA SOOKA ↗</a>
- </div>
+    <article class="card" data-category="sports">
+      <div class="poster"><div class="word-logo">beIN SPORTS</div></div>
+      <div class="card-body">
+        <span class="tag">SUKAN</span>
+        <h3>beIN SPORTS</h3>
+        <p>Berita dan liputan sukan antarabangsa.</p>
+        <a href="https://www.beinsports.com/" target="_blank" rel="noopener">LAYARI</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Sports" data-name="beIN Sports">
-  <div class="logo">🏆</div>
-  <span class="tag">SPORTS</span>
-  <h3>beIN SPORTS</h3>
-  <p>Sukan antarabangsa</p>
-  <a href="https://connect.beinsports.com/" target="_blank" rel="noopener">BUKA beIN ↗</a>
- </div>
+    <article class="card" data-category="sports">
+      <div class="poster"><div class="word-logo">FIFA+</div></div>
+      <div class="card-body">
+        <span class="tag">BOLA SEPAK</span>
+        <h3>FIFA+</h3>
+        <p>Kandungan dan video bola sepak FIFA.</p>
+        <a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">BUKA FIFA+</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Sports" data-name="FIFA Football">
-  <div class="logo">⚽</div>
-  <span class="tag">SPORTS</span>
-  <h3>FIFA+</h3>
-  <p>Bola sepak dan kandungan FIFA</p>
-  <a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">BUKA FIFA+ ↗</a>
- </div>
+    <!-- ASTRO -->
+    <article class="card" data-category="astro">
+      <div class="poster"><div class="word-logo">astro GO</div></div>
+      <div class="card-body">
+        <span class="tag">ASTRO</span>
+        <h3>Astro GO</h3>
+        <p>Akses kandungan Astro melalui platform rasmi.</p>
+        <a href="https://www.astro.com.my/astrogo" target="_blank" rel="noopener">BUKA ASTRO GO</a>
+      </div>
+    </article>
 
- <!-- ASTRO -->
- <div class="card" data-category="Astro" data-name="Astro GO">
-  <div class="logo">⭐</div>
-  <span class="tag">ASTRO</span>
-  <h3>Astro GO</h3>
-  <p>Saluran dan kandungan mengikut langganan</p>
-  <a href="https://astrogo.astro.com.my/" target="_blank" rel="noopener">BUKA ASTRO ↗</a>
- </div>
+    <article class="card" data-category="astro">
+      <div class="poster"><div class="word-logo">astro</div></div>
+      <div class="card-body">
+        <span class="tag">ASTRO</span>
+        <h3>Astro Malaysia</h3>
+        <p>Maklumat pakej dan perkhidmatan Astro.</p>
+        <a href="https://www.astro.com.my/" target="_blank" rel="noopener">LAMAN RASMI</a>
+      </div>
+    </article>
 
- <div class="card" data-category="Astro" data-name="Astro Official">
-  <div class="logo">📡</div>
-  <span class="tag">ASTRO</span>
-  <h3>Astro</h3>
-  <p>Pakej dan perkhidmatan rasmi Astro</p>
-  <a href="https://www.astro.com.my/" target="_blank" rel="noopener">LAMAN ASTRO ↗</a>
- </div>
+  </div>
 
- </div>
-
- <div class="empty" id="empty" hidden>
- Tiada saluran atau platform ditemui.
- </div>
+  <div class="empty" id="empty">Tiada saluran dijumpai.</div>
 </main>
 
 <footer>
- OTT TV Keluarga Ali © 2026<br>
- Direktori platform penyiaran dan penstriman rasmi.<br>
- Langganan dan hak tontonan tertakluk kepada penyedia masing-masing.
+  OTT TV KELUARGA ALI © 2026
+  <p>Direktori hiburan peribadi. Kandungan disediakan oleh platform rasmi masing-masing.</p>
 </footer>
 
 <script>
-const buttons=document.querySelectorAll('nav button');
-const cards=document.querySelectorAll('.card');
-const search=document.getElementById('search');
-const empty=document.getElementById('empty');
-const heading=document.getElementById('heading');
+const buttons = document.querySelectorAll("nav button");
+const cards = document.querySelectorAll(".card");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
 
-let category='Semua';
+let activeFilter = "all";
 
-function update(){
- const q=search.value.toLowerCase().trim();
- let count=0;
+function filterCards(){
+  const term = search.value.toLowerCase();
+  let visible = 0;
 
- cards.forEach(card=>{
-  const categoryMatch=
-   category==='Semua' || card.dataset.category===category;
-  const searchMatch=
-   card.dataset.name.toLowerCase().includes(q) ||
-   card.textContent.toLowerCase().includes(q);
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const text = card.innerText.toLowerCase();
 
-  card.hidden=!(categoryMatch && searchMatch);
-  if(!card.hidden) count++;
- });
+    const categoryMatch =
+      activeFilter === "all" || category === activeFilter;
+    const searchMatch = text.includes(term);
 
- empty.hidden=count!==0;
- heading.textContent=
- category==='Semua'?'Saluran dan Platform Pilihan':category;
+    const show = categoryMatch && searchMatch;
+    card.style.display = show ? "" : "none";
+
+    if(show) visible++;
+  });
+
+  empty.style.display = visible ? "none" : "block";
 }
 
-buttons.forEach(btn=>{
- btn.addEventListener('click',()=>{
-  buttons.forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  category=btn.dataset.filter;
-  update();
- });
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    filterCards();
+  });
 });
 
-search.addEventListener('input',update);
+search.addEventListener("input", filterCards);
 
-function clock(){
- document.getElementById('clock').textContent=
- new Intl.DateTimeFormat('ms-MY',{
-  timeZone:'Asia/Kuala_Lumpur',
-  hour:'2-digit',minute:'2-digit',
-  second:'2-digit',hour12:false
- }).format(new Date());
+function updateClock(){
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("ms-MY", {
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit"
+    });
 }
-clock();
-setInterval(clock,1000);
- 
-// LOGO RASMI PLATFORM OTT
-const logoBrands = {
-  "Netflix": ["netflix", "E50914"],
-  "Disney+": ["disneyplus", "FFFFFF"],
-  "Prime Video": ["primevideo", "00A8E1"],
-  "Astro GO": ["astro", "FFFFFF"],
-  "Astro": ["astro", "FFFFFF"],
-  "Sooka": ["sooka", "FFFFFF"],
-  "BBC News": ["bbcnews", "FFFFFF"],
-  "Al Jazeera": ["aljazeera", "FFFFFF"],
-  "DW News": ["dw", "FFFFFF"]
-};
 
-document.querySelectorAll(".card").forEach(card => {
-  const title = card.querySelector("h3")?.textContent.trim();
-  const brand = logoBrands[title];
-  const logo = card.querySelector(".logo");
-
-  if (!brand || !logo) return;
-
-  const oldContent = logo.innerHTML;
-  const img = document.createElement("img");
-
-  img.src = `https://cdn.simpleicons.org/${brand[0]}/${brand[1]}`;
-  img.alt = title;
-  img.style.cssText =
-    "width:48px;height:48px;object-fit:contain";
-
-  img.onerror = () => {
-    logo.innerHTML = oldContent;
-  };
-
-  logo.innerHTML = "";
-  logo.appendChild(img);
-});
-
+updateClock();
+setInterval(updateClock,1000);
 </script>
 
 </body>
