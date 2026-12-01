@@ -334,6 +334,43 @@ function clock(){
 }
 clock();
 setInterval(clock,1000);
+ 
+// LOGO RASMI PLATFORM OTT
+const logoBrands = {
+  "Netflix": ["netflix", "E50914"],
+  "Disney+": ["disneyplus", "FFFFFF"],
+  "Prime Video": ["primevideo", "00A8E1"],
+  "Astro GO": ["astro", "FFFFFF"],
+  "Astro": ["astro", "FFFFFF"],
+  "Sooka": ["sooka", "FFFFFF"],
+  "BBC News": ["bbcnews", "FFFFFF"],
+  "Al Jazeera": ["aljazeera", "FFFFFF"],
+  "DW News": ["dw", "FFFFFF"]
+};
+
+document.querySelectorAll(".card").forEach(card => {
+  const title = card.querySelector("h3")?.textContent.trim();
+  const brand = logoBrands[title];
+  const logo = card.querySelector(".logo");
+
+  if (!brand || !logo) return;
+
+  const oldContent = logo.innerHTML;
+  const img = document.createElement("img");
+
+  img.src = `https://cdn.simpleicons.org/${brand[0]}/${brand[1]}`;
+  img.alt = title;
+  img.style.cssText =
+    "width:48px;height:48px;object-fit:contain";
+
+  img.onerror = () => {
+    logo.innerHTML = oldContent;
+  };
+
+  logo.innerHTML = "";
+  logo.appendChild(img);
+});
+
 </script>
 
 </body>
